@@ -8,7 +8,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <title></title>
+    <title>EchoLens | AI Feedback Analysis</title>
   </head>
   <body>
     <header>
@@ -28,7 +28,35 @@
       {% if analysis %}
       <section>
         <h2>Analysis</h2>
-        <div>{{ analysis | safe }}</div>
+        {{ analysis.summary | safe }}
+
+        <p>Positive: {{ analysis.positive_percent }}%</p>
+
+        <div class="sentiment-bar">
+          <div
+            class="positive-bar"
+            style="width: {{ analysis.positive_percent }}%"
+          ></div>
+        </div>
+
+        <p>Neutral: {{ analysis.neutral_percent }}%</p>
+        
+        <div class="sentiment-bar">
+          <div
+            class="neutral-bar"
+            style="width: {{ analysis.neutral_percent }}%"
+            ></div>
+        </div>
+
+        <p>Negative: {{ analysis.negative_percent }}%</p>
+        
+        <div class="sentiment-bar">
+          <div
+            class="negative-bar"
+            style="width: {{ analysis.negative_percent }}%"
+            ></div>
+        </div>
+
       </section>
       {% endif %}
     </main>

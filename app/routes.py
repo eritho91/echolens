@@ -9,13 +9,15 @@ import nh3
 # Creates a group of endpoints
 main = Blueprint("main", __name__)
 
+
 @main.get("/")
 def home():
     return render_template("index.html")
 
+
 @main.post("/analyze")
 def analyze():
-    # Reads the feedback field from the submitted form
+    # Reads feedback from the submitted form
     feedback = request.form.get("feedback", "")
     uploaded_file = request.files.get("file")
 
@@ -24,20 +26,52 @@ def analyze():
         content = uploaded_file.read().decode("utf-8-sig")
         rows = csv.DictReader(io.StringIO(content))
 
-        # Combines comments from the CSV with the textarea content
+        # Combines CSV comments with textarea content
         comments = [
             row["comment"]
             for row in rows
             if row.get("comment")
         ]
-        feedback = "\n".join([feedback, *comments])
-    
-        print("Starting Gemini request", flush=True)
 
-        # Sends the feedback to the AI model for analysis
+        feedback = "\n".join([feedback, *comments])
+
+    print("Starting Gemini request", flush=True)
+
     try:
+        # Sends feedback to Gemini
         analysis = analyze_feedback(feedback)
-        analysis = nh3.clean(markdown.markdown(analysis))
+
+        # Calculates total number of comments
+        total = (
+            analysis["positive"]
+            + analysis["neutral"]
+            + analysis["negative"]
+        )
+
+        # Calculates sentiment percentages
+        if total > 0:
+            analysis["positive_percent"] = round(
+                analysis["positive"] / total * 100
+            )
+
+            analysis["neutral_percent"] = round(
+                analysis["neutral"] / total * 100
+            )
+
+            analysis["negative_percent"] = round(
+                analysis["negative"] / total * 100
+            )
+
+        else:
+            analysis["positive_percent"] = 0
+            analysis["neutral_percent"] = 0
+            analysis["negative_percent"] = 0
+
+        # Converts Markdown to sanitized HTML
+        analysis["summary"] = nh3.clean(
+            markdown.markdown(analysis["summary"])
+        )
+
         return render_template("index.html", analysis=analysis)
 
     except errors.APIError:

@@ -20,8 +20,8 @@ header {
   margin-bottom: 30px;
 }
 
-section{
-    padding: 30px;
+section {
+  padding: 30px;
 }
 
 a {
@@ -55,5 +55,28 @@ footer {
   margin-top: auto;
   padding: 20px 0 10px;
   border-top: 2px solid #ccc;
-  width: 100%
+  width: 100%;
+}
+
+.sentiment-bar {
+  width: 100%;
+  height: 12px;
+  background-color: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.positive-bar {
+  height: 100%;
+  background-color: #22a06b;
+}
+
+.neutral-bar {
+  height: 100%;
+  background-color: #9ca3af;
+}
+
+.negative-bar {
+  height: 100%;
+  background-color: #dc2626;
 }
