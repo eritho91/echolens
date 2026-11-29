@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title></title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">EchoLens 🪞</a></h1>
+      <p>Analyze customer feedback with AI</p>
+    </header>
+    <main>
+      <form method="post" action="/analyze" enctype="multipart/form-data">
+        <textarea
+          name="feedback"
+          placeholder="Paste customer feedback here..."
+        ></textarea>
+        <button>Analyze</button>
+        <p>or upload CSV file</p>
+        <input type="file" name="file" accept=".csv" />
+      </form>
+      {% if analysis %}
+      <section>
+        <h2>Analysis</h2>
+        <div>{{ analysis | safe }}</div>
+      </section>
+      {% endif %}
+    </main>
+    <footer>
+      <p>EchoLens — Built by Erik Thorell · Powered by Gemini</p>
+      <a href="https://github.com/eritho91">View on GitHub</a>
+    </footer>
+  </body>
+</html>
